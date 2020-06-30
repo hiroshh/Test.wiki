@@ -8,9 +8,10 @@
 .oと同じディレクトリに.gcnoというファイルが作成されます。
 ここにソースも置いておく。
 
-```$ ls -lrt memory.*
+```
+$ ls -lrt memory.*
 -rw-rw-r--. 1 hoge hoge  4902 Jun 30 08:34 memory.c
--rw-rw-r--. 1 hoge hoge  5460 Jun 30 08:39 memory.gcno
+-rw-rw-r--. 1 hoge hoge  5460 Jun 30 08:39 memory.gcno　<--- このファイルが作成される
 -rw-rw-r--. 1 hoge hoge 19704 Jun 30 08:39 memory.o
 ```
 ### 2. テストプログラムを実行する
@@ -22,14 +23,14 @@ $ ls -lrt memory.*
 -rw-rw-r--. 1 hoge hoge  4902 Jun 30 08:34 memory.c
 -rw-rw-r--. 1 hoge hoge  5460 Jun 30 08:39 memory.gcno
 -rw-rw-r--. 1 hoge hoge 19704 Jun 30 08:39 memory.o
--rw-rw-r--. 1 hoge hoge  1356 Jun 30 09:14 memory.gcda
+-rw-rw-r--. 1 hoge hoge  1356 Jun 30 09:14 memory.gcda <--- このファイルが作成される
 ```
 ### 3. カバレッジを算出する
 ```
 $ gcov xxxxxx.gcda
 ```
 を実行するとカバレッジを計算してくれて、実行されたコードの情報が記載された
-.c.gcov
+*.c.gcov
 というファイルが作成されます。
 
 ```
@@ -47,7 +48,7 @@ $ ls -lrt memory.*
 -rw-rw-r--. 1 hoge hoge  5460 Jun 30 08:39 memory.gcno
 -rw-rw-r--. 1 hoge hoge 19704 Jun 30 08:39 memory.o
 -rw-rw-r--. 1 hoge hoge  1356 Jun 30 09:14 memory.gcda
--rw-rw-r--. 1 hoge hoge  8197 Jun 30 09:15 memory.c.gcov
+-rw-rw-r--. 1 hoge hoge  8197 Jun 30 09:15 memory.c.gcov　<--- このファイルが作成される
 ```
 *.c.gcovというファイルを参照すると実行された回数と実行されてないコードが確認できます。
 ```
@@ -82,4 +83,6 @@ $ vi memory.c.gcov
 ```
 ※「#####」の行が実行されていないコード
 
-※ テストを実行すればどんどん実行行が追加されていきます。
+※ 追加でテストを実行すればどんどん実行された実績が追加されていきます。
+
+※「#####」の行が実行されるようなテストを実施して網羅率を上げていく。
