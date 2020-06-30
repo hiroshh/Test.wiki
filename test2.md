@@ -1,4 +1,6 @@
-## 1. 網羅率を測定するソースのコンパイルオプションに-coverageオプションを追加する
+# 評価網羅率の測定方法
+
+### 1. 網羅率を測定するソースのコンパイルオプションに-coverageオプションを追加する
 ```
  GCCFLAGS = --std=c11 -pthread -D_SVID_SOURCE $(DEBUG) $(OPT) -coverage
 ```
@@ -11,7 +13,7 @@
 -rw-rw-r--. 1 hoge hoge  5460 Jun 30 08:39 memory.gcno
 -rw-rw-r--. 1 hoge hoge 19704 Jun 30 08:39 memory.o
 ```
-## 2. テストプログラムを実行する
+### 2. テストプログラムを実行する
 テストプログラムを実行すると網羅率測定対象のソースの実行情報が格納された
 *.gcda
 というファイルが作成されます。
@@ -22,7 +24,7 @@ $ ls -lrt memory.*
 -rw-rw-r--. 1 hoge hoge 19704 Jun 30 08:39 memory.o
 -rw-rw-r--. 1 hoge hoge  1356 Jun 30 09:14 memory.gcda
 ```
-## 3. カバレッジを算出する
+### 3. カバレッジを算出する
 ```
 $ gcov xxxxxx.gcda
 ```
